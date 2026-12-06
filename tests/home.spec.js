@@ -92,8 +92,9 @@ test.describe('home page', () => {
     );
   });
 
-  test('page is not indexable before release (milestone 9)', async ({ page }) => {
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  // noindex removed on Tomáš's instruction 2026-12-06: the game is linked from the games page, Google may index it.
+  test('page is indexable (no noindex)', async ({ page }) => {
+    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
   });
 
   test('clicking a tile opens level select', async ({ page }) => {
